@@ -22,7 +22,7 @@ def check_and_publish():
         due = get_due_posts(db, now)
         for p in due:
             success = mock_publish(p)
-        update_status(db, p.id, 'published' if success else 'failed')
+            update_status(db, p.id, 'published' if success else 'failed')
     finally:
         db.close()
 

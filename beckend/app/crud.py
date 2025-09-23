@@ -2,6 +2,8 @@ from sqlalchemy.orm import Session
 from . import models
 from datetime import datetime
 import json
+import random
+from datetime import datetime, timedelta
 
 
 def create_scheduled_post(db: Session, post):
@@ -34,3 +36,15 @@ def update_status(db: Session, post_id: int, status: str):
 
 def get_due_posts(db: Session, now: datetime):
     return db.query(models.ScheduledPost).filter(models.ScheduledPost.scheduled_time <= now, models.ScheduledPost.status == 'scheduled').all()
+
+
+def suggest_hashtags_and_time(content: str):
+    keywords = [w.strip("#.,!?").lower() for w in content.split()]
+    hashtags = [f"#{kw}" for kw in keywords if len(kw) > 3][:5]
+
+    if not hashtags:
+        hashtags = ["#trending", "#social", "#post"]
+
+    best_time = datetime.utcnow() + timedelta(hours=2)
+
+    return {"hashtags": hashtags, "best_time": best_time}

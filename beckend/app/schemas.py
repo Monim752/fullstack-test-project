@@ -14,10 +14,17 @@ class PostOut(BaseModel):
     id: int
     content: str
     image_url: HttpUrl
-    platforms: List[str]
+    platforms: str
     scheduled_time: datetime
     status: str
+
+    class Config:
+        orm_mode = True
 
 
 class Config:
     orm_mode = True
+
+class HashtagSuggestion(BaseModel):
+    hashtags: List[str]
+    best_time: datetime
